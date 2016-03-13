@@ -47,6 +47,10 @@ Let’s specify that `.nfo` files will have the `Content-Type` HTTP header set t
 [[CRMimeTypeHelper sharedHelper] setMimeType:@"text/plain; charset=utf-8" forExtension:@"nfo"];
 ```
 
+## Serving a Single Static File
+
+*(to be continued)*
+
 ## Cookies
 
 Criollo uses [`NSHTTPCookie`](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSHTTPCookie_Class/) class to encapsulate HTTP cookies.   Criollo adds a [category](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/Extensions/NSHTTPCookie%2BCriollo.h) to the `NSHTTPCookie` class, that defines the method `responseHeaderFieldsWithCookies:` in order to create the appropriate response headers.
@@ -76,10 +80,6 @@ The [`CRRequest`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/
 - (void)setCookie:(nonnull NSHTTPCookie *)cookie;
 - (nonnull NSHTTPCookie*)setCookie:(nonnull NSString *)name value:(nonnull NSString *)value path:(nonnull NSString *)path expires:(nullable NSDate *)expires domain:(nullable NSString *)domain secure:(BOOL)secure;
 ```
-
-## Serving a Single Static File
-
-*(to be continued)*
 
 ## Setting up a View Controller
 
