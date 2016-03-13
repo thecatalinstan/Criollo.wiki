@@ -1,8 +1,6 @@
-# Deployment
-
 Criollo is meant to run on OS X. I have no plans for the near future to make it run on Linux. That being said, there seems to be a sustained effort from the community to port OS X APIs to Linux. As this becomes mature I will look into it.
 
-## Deploying to the Server
+# Deploying to the Server
 
 The final product will always be an [application bundle](https://developer.apple.com/library/mac/documentation/CoreFoundation/Conceptual/CFBundles/BundleTypes/BundleTypes.html#//apple_ref/doc/uid/10000123i-CH101-SW13), which can be simply deployed to the target server as any other application would be.
 
@@ -10,7 +8,7 @@ A more elegant solution would be deploying from source, using a git hook on the 
 
 *(to be continued)*
 
-## Integrating with launchd
+# Integrating with launchd
 
 Launchd is OS X’s builtin process manager. [Wikipedia](http://en.wikipedia.org/wiki/Launchd) defines it as
 
@@ -52,7 +50,7 @@ The example above assumes the app will be deployed at `/WebApplications/HelloWor
 
 Read more about launchd plists in the `launchd.plist(5)` man page.
 
-## Starting and Stopping
+# Starting and Stopping
 
 You can then start and stop the app using [`launchctl`](https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man1/launchctl.1.html) as follows.
 

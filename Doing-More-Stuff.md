@@ -1,6 +1,6 @@
-# Doing More Stuff
-
 Our app is now able to perform a basic set of functions but it is far from being ready for deployment in the wilderness of “Hello World!”-craving enthusiasts. Let’s look at some other real world scenarios.
+
+*If you don’t know what I’m on about, check the [“Getting Started” guide](https://github.com/thecatalinstan/Criollo/wiki/Getting-Started).*
 
 ## Serving Static Files
 

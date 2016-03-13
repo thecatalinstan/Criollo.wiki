@@ -1,8 +1,6 @@
-# Getting Started
-
 This section covers creating a standalone background app (a launchd [daemon](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)) using Criollo.
 
-## Step 1: The Project
+# Step 1: The Project
 
 **TL;DR**; You can just proceed to get the [skeleton project](https://criollo.io/res/doc/HelloWorld-skeleton.zip) from [here](https://criollo.io/res/doc/HelloWorld-skeleton.zip).
 
@@ -10,21 +8,21 @@ Since the final build product is an OS X application, we will start with a Cocoa
 
 Check out the [HelloWorld-Swift](https://github.com/thecatalinstan/Criollo/tree/master/Examples/HelloWorld-Swift) and [HelloWorld-ObjC](https://github.com/thecatalinstan/Criollo/tree/master/Examples/HelloWorld-ObjC) examples for a basic project.
 
-### Open Xcode and Create a new Cocoa Application  
+## Open Xcode and Create a new Cocoa Application  
 
 This will give us a really good starting point. None of the options should be selected.
 
 ![New project - Cocoa Application Details](https://criollo.io/res/doc/images/doc-1-2.png)
 
-### Cleanup the Project  
+## Cleanup the Project  
 
 There is some ‘excess fat’ in the standard cocoa application template - which we really don’t need. So, let’s get rid of it. Delete `Assets.xcassets` and `MainMenu.xib`. We are not really using those. Of course you can leave `Assets.xcassets`.
 
-## Step 2: Adding Criollo
+# Step 2: Adding Criollo
 
 Once the basic cleanup of the project is done, we must add Criollo and configure the project to use it.
 
-### CocoaPods
+## CocoaPods
 
 Open Terminal and `cd` to your project folder, and type in
 
@@ -50,7 +48,7 @@ This will install Criollo and its dependencies and create a `.xcworkspace` bundl
 
 Open the workspace in Xcode, and build.
 
-### Principal Class - Info.plist
+## Principal Class - Info.plist
 
 We have to make a small change to the `info.plist` file. Normally, the `Principal Class` of a Cocoa application is `NSApplication`. NSApplication takes care of a bunch of stuff like setting up a `RunLoop`, connecting to the graphics server, handling application events etc.
 
@@ -62,7 +60,7 @@ Here’s how to do that:
 2. In the editor window, locate the key labeled `Principal class` (or `NSPrincipalClass` if you’re showing raw key/values).
 3. Replace `NSApplication` with `CRApplication`.
 
-### CRApplicationMain - The Entry Point
+## CRApplicationMain - The Entry Point
 
 A typical Cocoa application will call the `NSApplicationMain` function to set everything up. A Criollo application does this with the `CRApplicationMain` function. This is located in the `main.m` file. 
 
@@ -93,11 +91,11 @@ Edit the `main.m` file and make the changes as indicated above.
 
 At this point Xcode will display a warning about assigning `AppDelegate *` to `id<CRApplicationDelegate>`. We’ll take care of that next.
 
-### The AppDelegate
+## The AppDelegate
 
 As in the case of Cocoa, Criollo defines the [`CRApplicationDelegate`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRApplication.h#L22) protocol[^Again apologies for the lack of documentation].
 
-#### AppDelegate.h
+### AppDelegate.h
 
 The file should look like this:
 
@@ -111,7 +109,7 @@ The file should look like this:
 
 The only two changes should be importing the Criollo header and conforming to `CRApplicationDelegate` instead of `NSApplicationDelegate`.
 
-#### AppDelegate.m
+### AppDelegate.m
 
 Cocoa apps do more than we need. The main thing is to remove the  `IBOutlet` declaration, since we are not using Interface Builder to design our UI (if any). 
 
@@ -141,13 +139,13 @@ You’ll notice a few familiar methods; they do the exact same thing as in Cocoa
 
 You can download this [skeleton project here](https://criollo.io/res/doc/HelloWorld-skeleton.zip), for future use.
 
-## Step 3: Hello World
+# Step 3: Hello World
 
 At this point the app should build, start and hang around, doing absolutely nothing.
 
 The next step is to spin-up a server and start serving some content.
 
-### CRHTTPServer/CRFCGIServer
+## CRHTTPServer/CRFCGIServer
 
 Depending on which way you need to go with your project, you can use either of the two (HTTP/FastCGI). This is not a decision you have to make at the start of development since the two classes are perfectly compatible. In case you need to switch just change the class you are instantiating.
 
@@ -170,7 +168,7 @@ At this point, the server will return a 404 Not Found response, because there ar
 
 The info displayed to the client is provided by the built-in error handling block. The [code](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRServer.m#L42) for this is found [here](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRServer.m#L42).
 
-### CRRouteBlock
+## CRRouteBlock
 
 The basic building block of Criollo’s routing system is a [`CRRouteBlock`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRTypes.h#L15).
 
@@ -180,7 +178,7 @@ typedef void(^CRRouteBlock)(CRRequest* _Nonnull request, CRResponse* _Nonnull re
 
 These blocks are added to paths according to HTTP request methods and they get executed in the order in which they are added to the route.
 
-### Adding a route
+## Adding a route
 
 [`CRServer`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRServer.h) offers several ways of adding a `CRRouteBlock` to a route:
 
@@ -204,7 +202,7 @@ Using `sendString:` and the `send` family of functions causes the response to en
 
 At the end of the work that this block will perform, call `completionHandler()` in order to proceed with the execution of the rest of the blocks added to the current route.
 
-### Adding a “middleware” block
+## Adding a “middleware” block
 
 Typically a middleware is a block that gets executed on a series of paths and is not the end-point of the route.
 
@@ -225,7 +223,7 @@ We will add this before the “Hello world” block, as that one finishes the re
 }];
 ```
 
-### Adding Some Logging
+## Adding Some Logging
 
 Even though the “Hello world” block finishes the response, additional blocks can be added to the route. The only restriction is that they cannot alter the response. It has already been sent.
 
@@ -244,7 +242,7 @@ Let’s add a block that simply does some `NSLog`-ing.
 
 All this block does is log some nice info about the request and response to the console.
 
-### To Sum it Up
+# To Sum it Up
 
 By this point we have a server running at [http://localhost:10781/]([http://localhost:10781/]), that sets a `Server` header on all responses, says “Hello world” and then `NSLog`s what it has just done.
 
