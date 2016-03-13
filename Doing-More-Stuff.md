@@ -2,7 +2,7 @@ Our app is now able to perform a basic set of functions but it is far from being
 
 *If you don’t know what I’m on about, check the [“Getting Started” guide](https://github.com/thecatalinstan/Criollo/wiki/Getting-Started).*
 
-## Serving Static Files
+## Serving Static Files from a Directory
 
 It is conceivable that you will need to serve a file from disk at some point.
 
@@ -66,7 +66,7 @@ if ( !request.cookies[@"session"] ) {
 [response setCookie:@"token" value:[NSUUID UUID].UUIDString path:@"/" expires:[NSDate distantFuture] domain:nil secure:NO];
 ```
 
-The [`CRRequest`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRRequest.h#L34) and [`CRResponse`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h#L30-L31) cookie APIs are straight-forward.
+The [`CRRequest`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRRequest.h#L34) and [`CRResponse`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h#L31-L32) cookie APIs are straight-forward.
 
 ```objective-c
 @property (nonatomic, readonly, nonnull) NSDictionary<NSString *, NSString *> * cookies;

@@ -198,7 +198,7 @@ For the purpose of this guide we will add a block that says “Hello World”, t
 } forPath:@"/" HTTPMethod:CRHTTPMethodGET];
 ```
 
-Using `sendString:` and the `send` family of functions causes the response to end. Subsequent calls to the `write` or `send` [family of functions](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h#L33-L40) will throw an `NSInternalInconsistencyException`. Check out the rest of the [CRResponse API](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h).
+Using `sendString:` and the `send` family of functions causes the response to end. Subsequent calls to the [`write`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h#L36-L40) or [`send`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h#L42-L46) family of functions will throw an `NSInternalInconsistencyException`. Check out the rest of the [CRResponse API](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h).
 
 At the end of the work that this block will perform, call `completionHandler()` in order to proceed with the execution of the rest of the blocks added to the current route.
 
