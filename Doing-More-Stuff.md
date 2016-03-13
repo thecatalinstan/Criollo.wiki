@@ -77,6 +77,10 @@ The [`CRRequest`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/
 - (nonnull NSHTTPCookie*)setCookie:(nonnull NSString *)name value:(nonnull NSString *)value path:(nonnull NSString *)path expires:(nullable NSDate *)expires domain:(nullable NSString *)domain secure:(BOOL)secure;
 ```
 
+## Serving a Single Static File
+
+*(to be continued)*
+
 ## Setting up a View Controller
 
 *(to be continued)*
