@@ -180,25 +180,18 @@ These blocks are added to paths according to HTTP request methods and they get e
 
 ## Adding a route
 
-[`CRServer`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRServer.h) offers several ways of adding a `CRRouteBlock` to a route:
-
-```objective-c
-- (void)addBlock:(CRRouteBlock _Nonnull)block;
-- (void)addBlock:(CRRouteBlock _Nonnull)block forPath:(NSString * _Nullable)path;
-- (void)addBlock:(CRRouteBlock _Nonnull)block forPath:(NSString * _Nullable)path HTTPMethod:(NSString * _Nullable)HTTPMethod;
-- (void)addBlock:(CRRouteBlock _Nonnull)block forPath:(NSString * _Nullable)path HTTPMethod:(NSString * _Nullable)HTTPMethod recursive:(BOOL)recursive;
-```
+[`CRRouter`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/Routing/CRRouter.h) offers several ways of adding a `CRRouteBlock` to a route.
 
 For the purpose of this guide we will add a block that says “Hello World”, to the path “/", for the HTTP method “GET”.
 
 ```objective-c
-[self.server addBlock:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
-    [response sendString:@"Hello world!"];
+[self.server get:@"/" block:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
+    [response send:@"Hello world!"];
     completionHandler();
-} forPath:@"/" HTTPMethod:CRHTTPMethodGET];
+}];
 ```
 
-Using `sendString:` and the `send` family of functions causes the response to end. Subsequent calls to the [`write`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h#L36-L40) or [`send`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h#L42-L46) family of functions will throw an `NSInternalInconsistencyException`. Check out the rest of the [CRResponse API](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h).
+Using `send:`, or any of the `send` family of functions, causes the response to end. Subsequent calls to the [`write`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h#L36-L40) or [`send`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h#L42-L46) family of functions will throw an `NSInternalInconsistencyException`. Check out the rest of the [CRResponse API](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRResponse.h).
 
 At the end of the work that this block will perform, call `completionHandler()` in order to proceed with the execution of the rest of the blocks added to the current route.
 
@@ -207,17 +200,17 @@ At the end of the work that this block will perform, call `completionHandler()` 
 Typically a middleware is a block that gets executed on a series of paths and is not the end-point of the route.
 
 ```objective-c
-- (void)addBlock:(CRRouteBlock _Nonnull)block;
+- (void)add:(CRRouteBlock _Nonnull)block;
 ```
 
-Calling this method of [`CRServer`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRServer.h) will cause the `block` to be added to all paths on all HTTP methods. Of course the same result could be achieved by calling any other [versions of this method](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/CRServer.h#L50-L53) with the `path` and `HTTPMethod` parameters set to `nil`.
+Calling this method of [`CRRouter`](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/Routing/CRRouter.h) will cause the `block` to be added to all paths on all HTTP methods. Of course the same result could be achieved by calling any other [versions of this method](https://github.com/thecatalinstan/Criollo/blob/master/Criollo/Source/Routing/CRRouter.h) with the `path` and `HTTPMethod` parameters set to `nil`.
 
 Let’s add a middleware that will set the `Server` [HTTP header](https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.38) on all responses. Useful for bragging rights. 
 
 We will add this before the “Hello world” block, as that one finishes the response.
 
 ```objective-c
-[self.server addBlock:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
+[self.server add:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
     [response setValue:[NSBundle mainBundle].bundleIdentifier forHTTPHeaderField:@"Server"];		
     completionHandler();
 }];
@@ -230,7 +223,7 @@ Even though the “Hello world” block finishes the response, additional blocks
 Let’s add a block that simply does some `NSLog`-ing.
 
 ```objective-c
-[self.server addBlock:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
+[self.server add:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
     NSUInteger statusCode = request.response.statusCode;
     NSString* contentLength = [request.response valueForHTTPHeaderField:@"Content-Length"];
     NSString* userAgent = request.env[@"HTTP_USER_AGENT"];
@@ -262,17 +255,17 @@ The **AppDelegate.m** file should look like this:
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification {
     self.server = [[CRHTTPServer alloc] init];
 
-    [self.server addBlock:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
+    [self.server add:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
         [response setValue:[NSBundle mainBundle].bundleIdentifier forHTTPHeaderField:@"Server"];
         completionHandler();
     }];
 
-    [self.server addBlock:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
+    [self.server get:@"/" block:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
         [response sendString:@"Hello world!"];
         completionHandler();
-    } forPath:@"/" HTTPMethod:CRHTTPMethodGET];
+    }];
 
-    [self.server addBlock:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
+    [self.server add:^(CRRequest * _Nonnull request, CRResponse * _Nonnull response, CRRouteCompletionBlock  _Nonnull completionHandler) {
         NSUInteger statusCode = request.response.statusCode;
         NSString* contentLength = [request.response valueForHTTPHeaderField:@"Content-Length"];
         NSString* userAgent = request.env[@"HTTP_USER_AGENT"];
