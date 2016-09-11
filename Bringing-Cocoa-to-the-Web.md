@@ -17,6 +17,7 @@ I still had the problem of typing dollar signs in Objective-C and square bracket
 It’s now mid 2013 and I had moved to Copenhagen, as a freelancer. In my *limitless genius* I had failed to consider the fact that the whole of Denmark was on vacation and that no-one was in the mood for discussing new projects, not seriously. I remember one of the first meetings with one of my future clients:
 
 “So, when should we have our next meeting?”
+
 “Let me check: September 8th?” We were in late June.
 
 This left me with a lot of time on my hands. I used said time to work on what I was then calling [FCGIKit](https://github.com/thecatalinstan/FCGIKit). This thing went through three complete rewrites. *Three*. I first started with a runloop based FCGI server, but that turned out to be too slow and not to stable in high-concurrency situations, so *Back to the pile!*. Enter Grand Central Dispatch.
