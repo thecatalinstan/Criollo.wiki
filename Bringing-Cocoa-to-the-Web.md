@@ -32,7 +32,7 @@ It’s now late 2015 and I’m still benchmarking and still frowning. Turns out 
 
 The first step however was to write a minimal HTTP server and stress-test the ever-living soul out of it, in order to figure out if this could actually be *a thing* or if I had been wasting the previous two years on this. 
 
-After a few weeks, the moment of truth had finally come upon me. *Deep breath*. I was running benchmarks against node’s “hello world” example. My thingie would have to be faster and much stable in long, high concurrency runs. No pressure. I used to leave `ab`s and `siege`s running for days at a time. It was nerve-wrecking. But it was working. I was able to make it run faster and for much longer, especially with *keep-alive* HTTP 1.1 connections.
+After a few weeks, the moment of truth had finally come upon me. *Deep breath*. I was running benchmarks against Node’s “hello world” example. My thingie would have to be faster and much more stable in long, high concurrency runs. No pressure. I used to leave `ab`s and `siege`s running for days at a time. It was nerve-wrecking. But it was working. I was able to make it run faster and for much longer, especially with *keep-alive* HTTP 1.1 connections.
 
 After a few months - early 2016 - I was thinking it was releasable. I still needed a name. After a bit of brainstorming, I came up with Criollo. No, it’s not named after the horse.
 
