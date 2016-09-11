@@ -2,7 +2,7 @@
 
 A few years ago I was doing a lot of web programming (PHP mostly) and a lot of macOS development. I was constantly switching between the two and it drove me mad. Seriously, I had come up the point where I was typing dollar signs in Objective-C and square brackets in PHP.
 
-OS X programming and the whole "Apple way of doing things" was a very unusual thing to me at the beginning. I think it took me several attempts until I was ... Well, in it. But once I was, boy was I in it. I grew to enjoy the development pattern, how everything connected to everything. It felt a bit too *loose* at first, but it soon started to make sense - and a lot of it at that. In 2012 I started work on [SnappyApp](https://snappy-app.com) and other macOS projects and soon dove into the finer points of the Apple SDKs. I grew to like it and became quite apt at it.
+OS X programming and the whole "Apple way of doing things" was a very unusual thing to me at the beginning. I think it took me several attempts until I was ... well ... in it. But once I was, boy was I in it. I grew to enjoy the development pattern, how everything connected to everything. It felt a bit too *loose* at first, but it soon started to make sense - and a lot of it at that. In 2012 I started work on [SnappyApp](https://snappy-app.com) and other macOS projects and soon dove into the finer points of the Apple SDKs. I grew to like it and became quite apt at it.
 
 ### It’s all just concatenating strings. Quickly.
 
@@ -10,7 +10,7 @@ I have always been intrigued by having the weirdest technologies produce HTML co
 
 At some point, towards the end of 2011, I was starting to get pretty annoyed with the *speed* of PHP - or lack there of - so I started looking into more “low-level” stuff. I really didn’t want to start doing things in Java or ASP.NET: those days were behind me. That’s how I came across [FastCGI](https://en.wikipedia.org/wiki/FastCGI). It was nice and, for a while, PHP was faster; at least for a while.
 
-I still had the problem of typing dollar signs in Objective-C and square brackets in PHP. It was starting to get pretty annoying and, frankly, counter-productive. Call me crazy but I really liked Objective-C; verbosity, endless sequences of nested square brackets and all: to me it made sense. It still does. I wanted to be able to make web-pages with it. But there was nothing quite like what I had in mind ...
+I still had the problem of typing dollar signs in Objective-C and square brackets in PHP. It was starting to get pretty annoying and, frankly, counter-productive. Call me crazy but I really liked Objective-C; verbosity, endless sequences of nested square brackets and all: to me it made sense. It still does. I wanted to be able to make web-pages with it. But there was nothing quite like what I had in mind ... *out there*.
 
 ### Back to the pile!
 
@@ -41,4 +41,3 @@ After a few months - early 2016 - I was thinking it was releasable. I still need
 ---
 
 That is pretty much the story in a nutshell. It was a very lengthy process, but an extremely satisfying one and, as far as I’m concerned, it’s only the beginning.
-
