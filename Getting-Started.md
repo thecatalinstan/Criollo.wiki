@@ -31,10 +31,10 @@ Open Terminal and `cd` to your project folder, and type in
 This will create a file called `Podfile`. Open it in your favourite text editor and modify it so that it looks like this:
 
 ``` ruby
-platform :osx, '10.9'
+platform :osx, '10.10'
 use_frameworks!
 target ‘HelloWorld’ do
-    pod 'Criollo', '~> 0.1.7’
+    pod 'Criollo', '~> 0.5’
 end
 ```
 
